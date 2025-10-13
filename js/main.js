@@ -734,6 +734,257 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(style);
 });
 
+// ===== PROJECT CARD CLICK HANDLERS =====
+document.addEventListener('DOMContentLoaded', () => {
+    // Add click handlers for clickable project cards
+    const clickableCards = document.querySelectorAll('.project-card[data-clickable="true"]');
+    
+    clickableCards.forEach(card => {
+        const projectTitle = card.querySelector('.project-title');
+        
+        if (projectTitle) {
+            card.addEventListener('click', (e) => {
+                // Don't trigger if clicking on links inside the card
+                if (!e.target.closest('.project-link')) {
+                    const title = projectTitle.textContent.trim();
+                    
+                    if (title === 'Githacks') {
+                        window.open('https://githackscyber.netlify.app/', '_blank');
+                    } else if (title === 'Portfolio Website') {
+                        window.open('https://mrchandanpandey.netlify.app/', '_blank');
+                    } else if (title === 'AI Career Mentor') {
+                        window.open('https://ai-tech-mentor.netlify.app/', '_blank');
+                    }
+                }
+            });
+        }
+    });
+});
+
+// ===== CERTIFICATE MODAL FUNCTIONALITY =====
+document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('certificateModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalImage = document.getElementById('modalImage');
+    const modalClose = document.getElementById('modalClose');
+    const clickableCertifications = document.querySelectorAll('.certification-item[data-clickable="true"]');
+    
+    // Certificate data mapping
+    const certificateData = {
+        'ceh': {
+            title: 'Certified Ethical Hacker (CEH)',
+            file: 'img/ceh-certificate.jpg',
+            type: 'image'
+        },
+        'cef': {
+            title: 'Certified Ethical Forensics (CEF)',
+            file: 'img/CEF.pdf',
+            type: 'pdf'
+        },
+        'upifs': {
+            title: 'UPIFS Cyber Forensic',
+            file: 'img/UPIFS.pdf',
+            type: 'pdf'
+        }
+    };
+    
+    // Add click handlers for certifications
+    clickableCertifications.forEach(cert => {
+        cert.addEventListener('click', () => {
+            const certType = cert.getAttribute('data-certificate');
+            const certInfo = certificateData[certType];
+            
+            if (certInfo) {
+                modalTitle.textContent = certInfo.title;
+                
+                // Hide all content types first
+                document.getElementById('modalImage').style.display = 'none';
+                document.getElementById('modalPdf').style.display = 'none';
+                document.getElementById('modalDownload').style.display = 'none';
+                document.getElementById('modalLoading').style.display = 'none';
+                
+                if (certInfo.type === 'image') {
+                    // Display image
+                    const modalImage = document.getElementById('modalImage');
+                    modalImage.src = certInfo.file;
+                    modalImage.alt = certInfo.title;
+                    modalImage.style.display = 'block';
+                } else if (certInfo.type === 'pdf') {
+                    // Display PDF with download option
+                    const modalPdf = document.getElementById('modalPdf');
+                    const modalDownload = document.getElementById('modalDownload');
+                    const modalLoading = document.getElementById('modalLoading');
+                    const downloadLink = document.getElementById('downloadLink');
+                    
+                    // Show loading indicator first
+                    modalLoading.style.display = 'block';
+                    
+                    // Show download option
+                    downloadLink.href = certInfo.file;
+                    downloadLink.download = certInfo.title + '.pdf';
+                    modalDownload.style.display = 'block';
+                    
+                    // Try to display PDF in iframe with error handling
+                    modalPdf.onload = function() {
+                        modalLoading.style.display = 'none';
+                        modalPdf.style.display = 'block';
+                    };
+                    
+                    modalPdf.onerror = function() {
+                        // If PDF fails to load in iframe, show only download option
+                        modalLoading.style.display = 'none';
+                        modalPdf.style.display = 'none';
+                        console.log('PDF preview not available, showing download option only');
+                    };
+                    
+                    // Set a timeout to hide loading if PDF takes too long
+                    setTimeout(() => {
+                        if (modalLoading.style.display === 'block') {
+                            modalLoading.style.display = 'none';
+                        }
+                    }, 5000);
+                    
+                    modalPdf.src = certInfo.file;
+                }
+                
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+        });
+    });
+    
+    // Close modal functionality
+    modalClose.addEventListener('click', () => {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+    
+    // Close modal when clicking outside
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.style.display === 'block') {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+    
+    // Show popup notification for certifications
+    setTimeout(() => {
+        showCertificationPopup();
+    }, 3000); // Show after 3 seconds
+});
+
+// Function to show certification popup
+function showCertificationPopup() {
+    const popup = document.createElement('div');
+    popup.className = 'certification-popup';
+    popup.innerHTML = `
+        <div class="popup-content">
+            <div class="popup-icon">
+                <i class="fas fa-certificate"></i>
+            </div>
+            <div class="popup-text">
+                <h4>View My Certificates!</h4>
+                <p>Click on CEH (image), CEF (PDF), or UPIFS (PDF) certifications to view them</p>
+            </div>
+            <button class="popup-close" onclick="this.parentElement.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    `;
+    
+    // Add popup styles
+    const style = document.createElement('style');
+    style.textContent = `
+        .certification-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--bg-secondary), rgba(0, 255, 255, 0.1));
+            border: 2px solid var(--neon-primary);
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 350px;
+            z-index: 9999;
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+            animation: slideInRight 0.5s ease, pulse 2s infinite 1s;
+        }
+        
+        .popup-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .popup-icon {
+            font-size: 2.5rem;
+            color: var(--neon-primary);
+        }
+        
+        .popup-text h4 {
+            color: var(--neon-primary);
+            margin: 0 0 5px 0;
+            font-size: 1.4rem;
+        }
+        
+        .popup-text p {
+            color: var(--text-secondary);
+            margin: 0;
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+        
+        .popup-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .popup-close:hover {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff0055;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    `;
+    
+    if (!document.querySelector('style[data-popup-styles]')) {
+        style.setAttribute('data-popup-styles', '');
+        document.head.appendChild(style);
+    }
+    
+    document.body.appendChild(popup);
+    
+    // Auto remove after 8 seconds
+    setTimeout(() => {
+        if (popup.parentElement) {
+            popup.style.animation = 'slideInRight 0.5s ease reverse';
+            setTimeout(() => popup.remove(), 500);
+        }
+    }, 8000);
+}
+
 // ===== ENHANCED INTERACTIONS & EFFECTS =====
 document.addEventListener('DOMContentLoaded', () => {
     // Add particle effects on click
