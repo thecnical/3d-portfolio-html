@@ -1,49 +1,48 @@
-# 3D Portfolio - Cyber Security Expert & MERN Developer
+# AI-Powered Full Stack Developer Portfolio
 
-A modern, responsive portfolio website featuring 3D animations, cyberpunk aesthetics, and interactive elements built with HTML5, CSS3, JavaScript, Three.js, and GSAP.
+A modern, responsive 3D portfolio website showcasing expertise in AI-powered development, MERN stack, and cybersecurity.
 
 ## 🚀 Features
 
-- **3D Particle Background** - Interactive Three.js particle system
-- **Smooth Animations** - GSAP-powered scroll animations and transitions
-- **Responsive Design** - Mobile-first approach with modern CSS Grid and Flexbox
-- **Interactive Elements** - Custom cursor, hover effects, and project filtering
-- **Contact Form** - Functional contact form with email integration
-- **Modern UI/UX** - Cyberpunk theme with neon colors and glitch effects
+- **AI-Powered Development**: Showcases 9-10 months of experience with Cursor and Zencoder AI tools
+- **MERN Stack Expertise**: 1.5+ years of full-stack web development experience
+- **Cyber Security Specialization**: CEH, CEF, and UPIFS Cyber Forensic certifications
+- **Modern 3D Animations**: Three.js powered background with particle effects
+- **Responsive Design**: Optimized for all devices and screen sizes
+- **Interactive Elements**: Enhanced hover effects, animations, and user interactions
+- **Performance Optimized**: Fast loading with modern web technologies
 
 ## 🛠️ Technologies Used
 
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
-- **3D Graphics**: Three.js
-- **Animations**: GSAP (GreenSock)
-- **Backend**: Node.js, Express.js
-- **Email Service**: Nodemailer
-- **Deployment**: Vercel
+### Frontend
+- HTML5, CSS3, JavaScript (ES6+)
+- Three.js for 3D graphics
+- GSAP for animations
+- Font Awesome for icons
 
-## 📁 Project Structure
+### Backend
+- Node.js with Express
+- Nodemailer for contact form
+- CORS for cross-origin requests
 
-```
-3d-portfolio-html/
-├── css/
-│   └── style.css          # Main stylesheet
-├── js/
-│   └── main.js           # JavaScript functionality
-├── img/                  # Images directory (add your images here)
-├── index.html            # Main HTML file
-├── server.js             # Express server
-├── package.json          # Dependencies
-├── vercel.json           # Vercel deployment config
-├── config.example.js     # Configuration template
-└── resume.pdf            # Resume/CV file
-```
+### AI Development Tools
+- Cursor AI
+- Zencoder
+- OpenAI API integration
 
-## 🚀 Quick Start
+### Deployment
+- Vercel for hosting
+- Git for version control
 
-### Prerequisites
+## 📋 Prerequisites
+
 - Node.js (v14 or higher)
-- npm or yarn
+- Git
+- Modern web browser
 
-### Installation
+## 🚀 Getting Started
+
+### Local Development
 
 1. **Clone the repository**
    ```bash
@@ -56,119 +55,122 @@ A modern, responsive portfolio website featuring 3D animations, cyberpunk aesthe
    npm install
    ```
 
-3. **Configure email service**
-   - Copy `config.example.js` to `config.js`
-   - Update email configuration with your credentials
-   - For Gmail, use App Password instead of regular password
-
-4. **Start development server**
+3. **Start the development server**
    ```bash
    npm run dev
    ```
 
-5. **Open in browser**
+4. **Open your browser**
+   Navigate to `http://localhost:3000`
+
+### Production Build
+
+1. **Build for production**
+   ```bash
+   npm start
    ```
-   http://localhost:3000
-   ```
 
-## 📧 Email Configuration
+## 🌐 Deployment
 
-To enable the contact form, configure your email service:
-
-1. **Gmail Setup**:
-   - Enable 2-Factor Authentication
-   - Generate App Password
-   - Use App Password in configuration
-
-2. **Other Email Services**:
-   - Update `EMAIL_SERVICE` in config
-   - Provide appropriate credentials
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
+### Deploy to Vercel
 
 1. **Install Vercel CLI**
    ```bash
-   npm install -g vercel
+   npm i -g vercel
    ```
 
-2. **Login to Vercel**
-   ```bash
-   vercel login
-   ```
-
-3. **Deploy**
+2. **Deploy**
    ```bash
    vercel
    ```
 
-4. **Set Environment Variables** in Vercel Dashboard:
-   - `EMAIL_SERVICE`
-   - `EMAIL_USER`
-   - `EMAIL_PASS`
-   - `EMAIL_RECIPIENT`
+3. **Follow the prompts** to configure your deployment
 
-### Other Platforms
+### Alternative Deployment Methods
 
 - **Netlify**: Drag and drop the project folder
 - **GitHub Pages**: Push to GitHub and enable Pages
-- **Heroku**: Use the included `package.json`
+- **Any static hosting**: Upload the files to your hosting provider
+
+## 📁 Project Structure
+
+```
+3d-portfolio-html/
+├── css/
+│   └── style.css          # Main stylesheet with animations
+├── js/
+│   └── main.js            # JavaScript functionality
+├── img/                   # Images and assets
+├── index.html             # Main HTML file
+├── server.js              # Express server
+├── package.json           # Dependencies
+├── vercel.json            # Vercel configuration
+├── .gitignore             # Git ignore rules
+└── README.md              # This file
+```
 
 ## 🎨 Customization
 
-### Personal Information
-Update the following in `index.html`:
-- Name and title
-- Contact information
-- Social media links
-- Project details
-- Resume/CV file
+### Update Personal Information
 
-### Styling
-Modify `css/style.css`:
-- Color scheme in `:root` variables
-- Typography and fonts
-- Layout and spacing
-- Animation timings
+1. **Edit `index.html`**:
+   - Update name, email, location
+   - Modify social media links
+   - Add/remove projects and skills
 
-### 3D Background
-Customize in `js/main.js`:
-- Particle count and size
-- Colors and materials
-- Animation speed
-- Mouse interaction
+2. **Update `css/style.css`**:
+   - Change color scheme in CSS variables
+   - Modify animations and effects
+   - Adjust responsive breakpoints
 
-## 📱 Browser Support
+3. **Update `js/main.js`**:
+   - Modify animations and interactions
+   - Add new functionality
+   - Update contact form handling
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers
+### Color Scheme
 
-## 🤝 Contributing
+The portfolio uses a neon cyberpunk theme with these main colors:
+- Primary: `#00ffff` (Cyan)
+- Secondary: `#ff00ff` (Magenta)
+- Tertiary: `#00ff00` (Green)
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+## 📱 Responsive Design
+
+The portfolio is fully responsive and optimized for:
+- Desktop (1200px+)
+- Tablet (768px - 1199px)
+- Mobile (320px - 767px)
+
+## 🔧 Performance Features
+
+- Optimized images and assets
+- Minified CSS and JavaScript
+- Lazy loading for better performance
+- Smooth 60fps animations
+- Efficient Three.js rendering
+
+## 📞 Contact
+
+- **Email**: chandanabhay458@gmail.com
+- **Phone**: +91 8090912278
+- **Location**: Azamgarh, Uttar Pradesh, India
+- **Website**: www.shotifyai.com
 
 ## 📄 License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 📞 Contact
-
-**Chandan Pandey**
-- Email: chandanabhay458@gmail.com
-- GitHub: [@thecnical](https://github.com/thecnical)
-- LinkedIn: [chandan-pandey](https://linkedin.com/in/chandan-pandey)
-
 ## 🙏 Acknowledgments
 
 - Three.js for 3D graphics
-- GSAP for animations
+- GSAP for smooth animations
 - Font Awesome for icons
-- Google Fonts for typography
+- Unsplash for placeholder images
+- YouTube learning resources for MERN stack development
+
+---
+
+**Built with ❤️ by Chandan Pandey**
+
+*AI-Powered Full Stack Developer & Cyber Security Expert*
