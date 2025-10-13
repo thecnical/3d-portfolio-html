@@ -170,6 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Animation
     const clock = new THREE.Clock();
+    let animationId;
     
     const animate = () => {
         const elapsedTime = clock.getElapsedTime();
@@ -186,10 +187,20 @@ document.addEventListener('DOMContentLoaded', () => {
         renderer.render(scene, camera);
         
         // Call animate again on the next frame
-        window.requestAnimationFrame(animate);
+        animationId = window.requestAnimationFrame(animate);
     };
     
     animate();
+    
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', () => {
+        if (animationId) {
+            cancelAnimationFrame(animationId);
+        }
+        if (renderer) {
+            renderer.dispose();
+        }
+    });
 });
 
 // ===== GSAP ANIMATIONS =====
@@ -560,6 +571,106 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// ===== TESTIMONIALS SLIDER =====
+document.addEventListener('DOMContentLoaded', () => {
+    const testimonialCards = document.querySelectorAll('.testimonial-card');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    let currentSlide = 0;
+    
+    function showSlide(index) {
+        // Hide all cards
+        testimonialCards.forEach(card => card.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+        
+        // Show current card
+        testimonialCards[index].classList.add('active');
+        dots[index].classList.add('active');
+        
+        currentSlide = index;
+    }
+    
+    function nextSlide() {
+        const next = (currentSlide + 1) % testimonialCards.length;
+        showSlide(next);
+    }
+    
+    function prevSlide() {
+        const prev = (currentSlide - 1 + testimonialCards.length) % testimonialCards.length;
+        showSlide(prev);
+    }
+    
+    // Event listeners
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+    
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => showSlide(index));
+    });
+    
+    // Auto-slide every 5 seconds
+    let autoSlideInterval = setInterval(nextSlide, 5000);
+    
+    // Pause auto-slide on hover
+    const slider = document.querySelector('.testimonials-slider');
+    if (slider) {
+        slider.addEventListener('mouseenter', () => {
+            clearInterval(autoSlideInterval);
+        });
+        
+        slider.addEventListener('mouseleave', () => {
+            autoSlideInterval = setInterval(nextSlide, 5000);
+        });
+    }
+    
+    // Animate achievement cards on scroll
+    const achievementCards = document.querySelectorAll('.achievement-card');
+    
+    achievementCards.forEach((card, index) => {
+        gsap.from(card, {
+            opacity: 0,
+            y: 50,
+            duration: 0.8,
+            delay: index * 0.2,
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+            }
+        });
+        
+        // Add floating animation on hover
+        card.addEventListener('mouseenter', () => {
+            gsap.to(card, {
+                y: -10,
+                duration: 0.3,
+                ease: 'power2.out'
+            });
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            gsap.to(card, {
+                y: 0,
+                duration: 0.3,
+                ease: 'power2.out'
+            });
+        });
+    });
+    
+    // Animate testimonial cards
+    gsap.from('.testimonials-slider', {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        scrollTrigger: {
+            trigger: '.testimonials-slider',
+            start: 'top 80%',
+            toggleActions: 'play none none none'
+        }
+    });
+});
+
 // ===== SCROLL TO TOP =====
 document.addEventListener('DOMContentLoaded', () => {
     // Create scroll to top button
@@ -622,3 +733,104 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     document.head.appendChild(style);
 });
+
+// ===== ENHANCED INTERACTIONS & EFFECTS =====
+document.addEventListener('DOMContentLoaded', () => {
+    // Add particle effects on click
+    document.addEventListener('click', (e) => {
+        createParticle(e.clientX, e.clientY);
+    });
+    
+    // Add floating animation to skill items
+    const skillItems = document.querySelectorAll('.skill-item');
+    skillItems.forEach((item, index) => {
+        gsap.set(item, { y: 0 });
+        
+        item.addEventListener('mouseenter', () => {
+            gsap.to(item, {
+                y: -8,
+                scale: 1.02,
+                duration: 0.3,
+                ease: 'power2.out'
+            });
+        });
+        
+        item.addEventListener('mouseleave', () => {
+            gsap.to(item, {
+                y: 0,
+                scale: 1,
+                duration: 0.3,
+                ease: 'power2.out'
+            });
+        });
+    });
+    
+    // Add enhanced project card animations
+    const projectCards = document.querySelectorAll('.project-card');
+    projectCards.forEach((card, index) => {
+        card.addEventListener('mouseenter', () => {
+            gsap.to(card, {
+                y: -15,
+                scale: 1.02,
+                duration: 0.4,
+                ease: 'power2.out'
+            });
+        });
+        
+        card.addEventListener('mouseleave', () => {
+            gsap.to(card, {
+                y: 0,
+                scale: 1,
+                duration: 0.4,
+                ease: 'power2.out'
+            });
+        });
+    });
+    
+    // Add typing effect to main title
+    const mainTitle = document.querySelector('.glitch-text');
+    if (mainTitle) {
+        const text = mainTitle.textContent;
+        mainTitle.textContent = '';
+        
+        let i = 0;
+        const typeWriter = () => {
+            if (i < text.length) {
+                mainTitle.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        };
+        
+        setTimeout(typeWriter, 1000);
+    }
+    
+    // Add scroll-triggered animations for sections
+    const sections = document.querySelectorAll('.section');
+    sections.forEach((section, index) => {
+        gsap.from(section, {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            scrollTrigger: {
+                trigger: section,
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+            }
+        });
+    });
+});
+
+// Function to create particle effects
+function createParticle(x, y) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = x + 'px';
+    particle.style.top = y + 'px';
+    document.body.appendChild(particle);
+    
+    // Remove particle after animation
+    setTimeout(() => {
+        particle.remove();
+    }, 3000);
+}
