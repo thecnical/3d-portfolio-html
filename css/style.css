@@ -614,8 +614,8 @@ nav.scrolled {
 /* ===== SIMPLE NEON FLAME FRAME ===== */
 .neon-frame {
     position: relative;
-    width: 400px;
-    height: 400px;
+    width: 450px;
+    height: 450px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -630,52 +630,97 @@ nav.scrolled {
 }
 
 .neon-ring-1 {
-    width: 400px;
-    height: 400px;
+    width: 450px;
+    height: 450px;
     border-color: #00ffff;
     box-shadow: 
-        0 0 30px #00ffff,
-        0 0 60px #00ffff,
-        0 0 90px #00ffff,
-        inset 0 0 30px rgba(0, 255, 255, 0.3);
+        0 0 35px #00ffff,
+        0 0 70px #00ffff,
+        0 0 105px #00ffff,
+        inset 0 0 35px rgba(0, 255, 255, 0.3);
     animation-delay: 0s;
 }
 
 .neon-ring-2 {
-    width: 350px;
-    height: 350px;
+    width: 390px;
+    height: 390px;
     border-color: #ff00ff;
     box-shadow: 
-        0 0 25px #ff00ff,
-        0 0 50px #ff00ff,
-        0 0 75px #ff00ff,
-        inset 0 0 25px rgba(255, 0, 255, 0.3);
+        0 0 30px #ff00ff,
+        0 0 60px #ff00ff,
+        0 0 90px #ff00ff,
+        inset 0 0 30px rgba(255, 0, 255, 0.3);
     animation-delay: 0.5s;
 }
 
 .neon-ring-3 {
-    width: 300px;
-    height: 300px;
+    width: 330px;
+    height: 330px;
     border-color: #00ff00;
     box-shadow: 
-        0 0 20px #00ff00,
-        0 0 40px #00ff00,
-        0 0 60px #00ff00,
-        inset 0 0 20px rgba(0, 255, 0, 0.3);
+        0 0 25px #00ff00,
+        0 0 50px #00ff00,
+        0 0 75px #00ff00,
+        inset 0 0 25px rgba(0, 255, 0, 0.3);
     animation-delay: 1s;
 }
 
 .profile-image {
     position: relative;
-    width: 250px;
-    height: 250px;
+    width: 280px;
+    height: 280px;
     border-radius: 50%;
     overflow: hidden;
     z-index: 10;
-    border: 3px solid rgba(0, 255, 255, 0.5);
+    border: 4px solid rgba(0, 255, 255, 0.8);
     box-shadow: 
-        0 0 40px rgba(0, 255, 255, 0.8),
-        0 0 80px rgba(0, 255, 255, 0.4);
+        0 0 50px rgba(0, 255, 255, 0.9),
+        0 0 100px rgba(0, 255, 255, 0.5),
+        inset 0 0 30px rgba(0, 255, 255, 0.2);
+    transition: all 0.4s ease;
+}
+
+.profile-image:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 0 60px rgba(0, 255, 255, 1),
+        0 0 120px rgba(0, 255, 255, 0.7),
+        inset 0 0 40px rgba(0, 255, 255, 0.3);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+.profile-photo:hover {
+    filter: brightness(1.1) contrast(1.1) saturate(1.2);
+    transform: scale(1.02);
+}
+
+/* Add a subtle pulse animation to the profile image */
+@keyframes profilePulse {
+    0%, 100% {
+        box-shadow: 
+            0 0 50px rgba(0, 255, 255, 0.9),
+            0 0 100px rgba(0, 255, 255, 0.5),
+            inset 0 0 30px rgba(0, 255, 255, 0.2);
+    }
+    50% {
+        box-shadow: 
+            0 0 60px rgba(0, 255, 255, 1),
+            0 0 120px rgba(0, 255, 255, 0.7),
+            inset 0 0 40px rgba(0, 255, 255, 0.3);
+    }
+}
+
+.profile-image {
+    animation: profilePulse 3s ease-in-out infinite;
 }
 
 /* Neon Flame Effect */
@@ -1600,17 +1645,17 @@ footer {
     }
     
     .neon-frame {
-        width: 350px;
-        height: 350px;
+        width: 380px;
+        height: 380px;
     }
     
-    .neon-ring-1 { width: 350px; height: 350px; }
-    .neon-ring-2 { width: 300px; height: 300px; }
-    .neon-ring-3 { width: 250px; height: 250px; }
+    .neon-ring-1 { width: 380px; height: 380px; }
+    .neon-ring-2 { width: 330px; height: 330px; }
+    .neon-ring-3 { width: 280px; height: 280px; }
     
     .profile-image {
-        width: 200px;
-        height: 200px;
+        width: 240px;
+        height: 240px;
     }
 }
 
@@ -1651,17 +1696,17 @@ footer {
     }
     
     .neon-frame {
-        width: 280px;
-        height: 280px;
+        width: 320px;
+        height: 320px;
     }
     
-    .neon-ring-1 { width: 280px; height: 280px; }
-    .neon-ring-2 { width: 240px; height: 240px; }
-    .neon-ring-3 { width: 200px; height: 200px; }
+    .neon-ring-1 { width: 320px; height: 320px; }
+    .neon-ring-2 { width: 280px; height: 280px; }
+    .neon-ring-3 { width: 240px; height: 240px; }
     
     .profile-image {
-        width: 150px;
-        height: 150px;
+        width: 200px;
+        height: 200px;
     }
 }
 
@@ -1702,17 +1747,17 @@ footer {
     }
     
     .neon-frame {
-        width: 220px;
-        height: 220px;
+        width: 260px;
+        height: 260px;
     }
     
-    .neon-ring-1 { width: 220px; height: 220px; }
-    .neon-ring-2 { width: 190px; height: 190px; }
-    .neon-ring-3 { width: 160px; height: 160px; }
+    .neon-ring-1 { width: 260px; height: 260px; }
+    .neon-ring-2 { width: 230px; height: 230px; }
+    .neon-ring-3 { width: 200px; height: 200px; }
     
     .profile-image {
-        width: 120px;
-        height: 120px;
+        width: 160px;
+        height: 160px;
     }
 }
 
